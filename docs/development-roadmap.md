@@ -1,0 +1,54 @@
+# Development Roadmap
+
+## 1. Project Foundation
+
+- [] Set up repository
+- [] Set up python enviornments
+- [] Initial folder structure
+- [] Basic application entry points
+
+## 2. Communication Prototype
+
+- [] Establish TCP connection between Pi and PC
+- [] Exchange simple JSON messages and display connection status
+
+## 3. Initial Telemetry
+
+- [] Request CPU usage from Windows and return it as a JSON
+- [] Display on the Pi
+
+## 4. Connection Reliability
+
+- [] Implement connection monitoring
+- [] Create disconnect detection
+- [] Automatically reconnect
+
+## 5. UI Development
+
+Create four main screens:
+
+- [] Telemetry
+- [] Controls
+- [] PC Status
+- [] Settings
+
+## 6. Remote Controls
+
+- [] Media Controls
+- [] System power commands
+- [] Basic mouse functionality
+- [] Basic keyboard functionality
+
+## 7. Hardware
+
+- [] Add Buttons
+- [] Add Joysticks
+- [] Add battery system
+- [] Add WoL
+
+## 8. Testing/Finalization
+
+- [] Test full system /w peer review (both tech friends and normal friends)
+- [] Resolve bugs
+- [] Finalize startup behavior
+- [] Polish UI
