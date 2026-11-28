@@ -19,7 +19,7 @@ PeP-C is intended primarily for personal use, potentially extending to a small n
 
 The primary goals of PeP-C are:
 
-- Provide convienient access to PC information
+- Provide convenient access to PC information
 
 - Monitor system performance and hardware information
 
@@ -27,7 +27,7 @@ The primary goals of PeP-C are:
 
 - Support remote PC startup via WoL
 
-- Maintain a lightweight and relatively simple software achitecture
+- Maintain a lightweight and relatively simple software architecture
 
 ## 2. Hardware
 
@@ -259,7 +259,7 @@ JSON will be used for message formatting.
 
 Wi-Fi will be the only communication method implemented in v1.
 
-The Windows PC will normally use Ethernet.
+The Windows PC will normally use Ethernet, communicating with the Pi over local network.
 
 ### 5.2 Connection Management
 

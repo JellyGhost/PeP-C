@@ -1,54 +1,56 @@
 # Development Roadmap
+## Version 0.1
+### 1. Project Foundation
 
-## 1. Project Foundation
+- [ ] Set up repository
+- [ ] Set up python environments
+- [ ] Initial folder structure
+- [ ] Basic application entry points
 
-- [] Set up repository
-- [] Set up python enviornments
-- [] Initial folder structure
-- [] Basic application entry points
+### 2. Communication Prototype
 
-## 2. Communication Prototype
+- [ ] Establish TCP connection between Pi and PC
+- [ ] Exchange simple JSON messages and display connection status
 
-- [] Establish TCP connection between Pi and PC
-- [] Exchange simple JSON messages and display connection status
+### 3. Initial Telemetry
 
-## 3. Initial Telemetry
+- [ ] Request CPU usage from Windows and return it as JSON
+- [ ] Display on the Pi
 
-- [] Request CPU usage from Windows and return it as a JSON
-- [] Display on the Pi
+### 4. Connection Reliability
 
-## 4. Connection Reliability
+- [ ] Implement connection monitoring
+- [ ] Create disconnect detection
+- [ ] Automatically reconnect
 
-- [] Implement connection monitoring
-- [] Create disconnect detection
-- [] Automatically reconnect
-
-## 5. UI Development
+### 5. UI Development
 
 Create four main screens:
 
-- [] Telemetry
-- [] Controls
-- [] PC Status
-- [] Settings
+- [ ] Telemetry
+- [ ] Controls
+- [ ] PC Status
+- [ ] Settings
 
-## 6. Remote Controls
+### 6. Remote Controls
 
-- [] Media Controls
-- [] System power commands
-- [] Basic mouse functionality
-- [] Basic keyboard functionality
+- [ ] Media Controls
+- [ ] System power commands
+- [ ] Basic mouse functionality
+- [ ] Basic keyboard functionality
 
-## 7. Hardware
+## Later goals
 
-- [] Add Buttons
-- [] Add Joysticks
-- [] Add battery system
-- [] Add WoL
+### 7. Hardware
 
-## 8. Testing/Finalization
+- [ ] Add Buttons
+- [ ] Add Joysticks
+- [ ] Add battery system
+- [ ] Add WoL
 
-- [] Test full system /w peer review (both tech friends and normal friends)
-- [] Resolve bugs
-- [] Finalize startup behavior
-- [] Polish UI
+### 8. Testing/Finalization
+
+- [ ] Test full system with peer review (both tech friends and normal friends)
+- [ ] Resolve bugs
+- [ ] Finalize startup behavior
+- [ ] Polish UI
