@@ -1,0 +1,18 @@
+# Python Virtual enviornments
+.venv/
+venv/
+
+# Pythoc Cache files
+__pycache__/
+*.py[cod]
+
+# Log Files
+*.log
+logs/
+
+# IDE settings
+.vscode/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
