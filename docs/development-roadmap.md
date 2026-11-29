@@ -3,9 +3,9 @@
 ### 1. Project Foundation
 
 - [x] Set up repository
-- [ ] Set up python environments
+- [x] Set up python environments
 - [x] Initial folder structure
-- [ ] Basic application entry points
+- [x] Basic application entry points
 
 ### 2. Communication Prototype
 
