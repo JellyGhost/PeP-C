@@ -2,9 +2,9 @@
 ## Version 0.1
 ### 1. Project Foundation
 
-- [ ] Set up repository
+- [x] Set up repository
 - [ ] Set up python environments
-- [ ] Initial folder structure
+- [x] Initial folder structure
 - [ ] Basic application entry points
 
 ### 2. Communication Prototype
