@@ -9,7 +9,7 @@
 
 ### 2. Communication Prototype
 
-- [ ] Establish TCP connection between Pi and PC
+- [x] Establish TCP connection between Pi and PC
 - [ ] Exchange simple JSON messages and display connection status
 
 ### 3. Initial Telemetry

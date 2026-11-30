@@ -16,6 +16,7 @@ socket_client.sendall(message.encode("utf-8"))
 
 try:
     response = socket_client.recv(1024)
+    buffer = bytearray(response)
     if response:
         if response.decode("utf-8").strip() == "pong":
             logging.info("Received pong response from server.")
