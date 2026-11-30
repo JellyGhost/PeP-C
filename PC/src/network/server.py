@@ -18,8 +18,8 @@ while True:
             if not data:
                 break
             logging.info("Received data from %s: %s", client_address, data.decode("utf-8"))   
-            if data.decode("utf-8").strip() == "ping\n":
-                client_socket.sendall(b"pong\n")
+            if data.decode("utf-8").strip() == "ping":
+                client_socket.sendall(b"pong")
     finally:
         client_socket.close()
         logging.info("Connection from %s has been closed.", client_address)
