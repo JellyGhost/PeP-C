@@ -1,5 +1,8 @@
 import socket
 import logging
+from app import setup_logging
+
+setup_logging(logging.INFO)
 
 host_target = '0.0.0.0'
 host_port = 8765
@@ -17,7 +20,7 @@ while True:
             data = client_socket.recv(1024)
             if not data:
                 break
-            logging.info("Received data from %s: %s", client_address, data.decode("utf-8"))   
+            logging.info("Received data from %s: %s", client_address, data.decode("utf-8"))  
             if data.decode("utf-8").strip() == "ping":
                 client_socket.sendall(b"pong")
     finally:
