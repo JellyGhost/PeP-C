@@ -33,3 +33,19 @@
 - Add background server execution via non-daemon thread
 - Add controlled server shutdown and socket cleanup
 - Integrate server into PC companion application
+
+## 12/1/26
+
+- Happy December!
+- Integrated server into the PC companion's startup process via non-daemon background thread
+- Implemented controlled shutdown using threading events and socket cleanup
+- Added startup error reporting and exclusive port binding
+
+### Today's Tests:
+- A second PeP-C instance cannot bind to an occupied port
+- Startup failures are reported to the main application
+
+### Next Steps:
+- Test shutdown while a client is connected
+- Test client reconnection after disconnection
+- Continue validating error handling and server reliablility
