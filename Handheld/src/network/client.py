@@ -1,8 +1,5 @@
 import socket
 import logging
-from app import setup_logging
-
-setup_logging(logging.INFO)
 
 socket_client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 host_target = '192.168.1.201'  # Replace with the actual host address once we add configuration

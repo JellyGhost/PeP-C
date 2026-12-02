@@ -1,7 +1,6 @@
 import socket
 import logging
 
-logging.basicConfig(level=logging.INFO)
 host_target = '0.0.0.0'
 host_port = 8765
 
@@ -13,7 +12,7 @@ def process(line, client_socket, client_address):
         client_socket.sendall(response.encode("utf-8"))
         logging.info("Sent pong response to %s.", client_address)
 
-def handle_client(client_socket, client_address):
+def handle_client(client_socket, client_address, stop_event):
     try:
         # Receive data from the client
         buffer = bytearray()
@@ -56,17 +55,53 @@ def handle_client(client_socket, client_address):
 
     except ValueError as ve:
         logging.error("Error processing data from %s: %s", client_address, ve)
+
+    except OSError as e:
+        if stop_event.is_set():
+            logging.info("Server is shutting down. Closing connection from %s.", client_address)
+        else:
+            logging.error("OSError occurred while handling client %s: %s", client_address, e)
        
     finally:
         client_socket.close()
         logging.info("Connection from %s has been closed.", client_address)
 
-def start_server():
-    server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-    server_socket.bind((host_target, host_port))
-    server_socket.listen(5)
-    while True:
-        # Establish a connection with the client
-        client_socket, client_address = server_socket.accept()
-        logging.info("Connection from %s has been established.", client_address)
-        handle_client(client_socket, client_address)
+def start_server(startup_event, startup_error, stop_event, server_state, server_lock):
+    server_socket = None
+    try:
+        try: #Startup phase
+            server_socket = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+            server_socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+            server_socket.bind((host_target, host_port))
+            server_socket.listen(5)
+            server_socket.settimeout(0.5)  # Set a timeout for the accept call to allow periodic checks for stop_event
+            startup_event.set()  # Signal that the server has started successfully
+        except Exception as e:
+            logging.exception("Error starting server: %s", e)
+            startup_error["exception"] = e
+            startup_event.set()  # Signal that the server failed to start
+            return
+        try: #Main operation phase
+            logging.info("Server is listening on %s:%d", host_target, host_port)
+            while not stop_event.is_set():
+                try:
+                    # Establish a connection with the client
+                    client_socket, client_address = server_socket.accept()
+                    logging.info("Connection from %s has been established.", client_address)
+                    with server_lock:
+                        server_state["client"] = client_socket
+                    try:
+                        handle_client(client_socket, client_address, stop_event)
+                    except Exception:
+                        logging.exception("Error handling client %s", client_address)
+                    finally:
+                        with server_lock:
+                            server_state.pop("client", None)  # Remove client from state after handling
+                except socket.timeout:
+                    continue  # Continue to check for stop_event
+        finally:
+            logging.info("Server is shutting down.")
+    finally:
+        if server_socket is not None:
+            server_socket.close()
+            logging.info("Server has been shut down.")
