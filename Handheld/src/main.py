@@ -10,11 +10,13 @@ host_port = 8765
 
 
 def main():
+    socket_client = None
+
     try:
         initialize()
 
         while True:
-            if socket.client is None:
+            if socket_client is None:
                 connection_status = "DISCONNECTED"
                 logging.info("Connection status: %s", connection_status)
                 logging.info("Attempting to connect to PC...")

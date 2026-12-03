@@ -10,7 +10,7 @@
 ### 2. Communication Prototype
 
 - [x] Establish TCP connection between Pi and PC
-- [ ] Exchange simple JSON messages and display connection status
+- [x] Exchange simple JSON messages and display connection status
 
 ### 3. Initial Telemetry
 
@@ -19,9 +19,9 @@
 
 ### 4. Connection Reliability
 
-- [ ] Implement connection monitoring
-- [ ] Create disconnect detection
-- [ ] Automatically reconnect
+- [x] Implement connection monitoring
+- [x] Create disconnect detection
+- [x] Automatically reconnect
 
 ### 5. UI Development
 

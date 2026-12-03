@@ -55,37 +55,3 @@ def parse_message(message):
         return None
     return parsed
 
-# def send_request(socket_client, message_type, payload=None, timeout=10):
-    if timeout <= 0:
-            raise ValueError("Timeout must be a positive number.")
-    
-    request_message = create_message(message_type, payload)
-    request_id = request_message["id"]
-    request_json = json.dumps(request_message)
-    send_message(socket_client, request_json)
-
-    socket_prev_timeout = socket_client.gettimeout()
-    socket_client.settimeout(timeout)
-
-    try:
-        received_message = receive_message(socket_client, receive_buffer)
-        parsed_message =parse_message(received_message)
-
-        if parsed_message is None:
-            logging.error("Failed to parse received message: %s", received_message)
-            raise ValueError("Failed to parse received message.")
-        parsed_message_id = parsed_message.get("id")
-
-        if parsed_message.get("id") != request_id:
-            logging.error("Received response ID %s does not match request ID %s", parsed_message_id, request_id)
-            raise ValueError("Response ID does not match request ID.")
-
-        expected_type = expected_response_type.get(message_type)
-
-        if expected_type is not None and parsed_message.get("type") != expected_type:
-            raise ValueError("Unexpected response type.")
-
-        return parsed_message
-    finally:
-        socket_client.settimeout(socket_prev_timeout)
-
