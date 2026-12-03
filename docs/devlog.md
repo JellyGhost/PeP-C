@@ -49,3 +49,25 @@
 - Test shutdown while a client is connected
 - Test client reconnection after disconnection
 - Continue validating error handling and server reliablility
+
+## 12/2/26
+
+- Implemented and reviewed server-side message processing through `process_message()`
+- Added message handler dispatching and response-type mapping
+- Implemented a variety of standard error responses
+- Set up pytest
+
+### Today's tests:
+#### 'process_message()'
+- Unknown message types
+- Invalid handler return values
+- Missing response type mappings
+- Unexpected handler exceptions
+- Returning correct response types
+
+### Next Steps:
+- Test server-side message parsing and validation
+- Continue validation JSON communication protocol
+- Integrate JSON messaging with existing TCP server and client
+- Test shutdown whilst a client is connected
+- Test client reconnection post shutdown
