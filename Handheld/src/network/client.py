@@ -1,10 +1,13 @@
 import logging
 import socket
+import json
 from app import setup_logging
 from .connection import create_message, parse_message, expected_response_type
 
 # host_target = '192.168.1.201'  # Replace with the actual host address once we add configuration
 # host_port = 8765
+
+receive_buffer = bytearray()
 
 def connect_to_server(host_target, host_port):
     socket_client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)

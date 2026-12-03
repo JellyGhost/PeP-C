@@ -1,9 +1,6 @@
 import json
 import logging
-from app import setup_logging
-from network.client import send_message, receive_message
 
-setup_logging()
 request_id = 0
 receive_buffer = bytearray()
 
@@ -57,7 +54,7 @@ def parse_message(message):
         return None
     return parsed
 
-def send_request(socket_client, message_type, payload=None, timeout=10):
+# def send_request(socket_client, message_type, payload=None, timeout=10):
     if timeout <= 0:
             raise ValueError("Timeout must be a positive number.")
     
