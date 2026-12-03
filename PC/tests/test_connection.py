@@ -1,4 +1,5 @@
 from src.network.connection import process_message, parse_message, handlers, response_types
+from unittest.mock import patch
 
 def test_process_message_ping():
     message = {
@@ -44,14 +45,14 @@ def test_process_message_invalid_handler_result():
     finally:
         handlers["ping"] = original_handler
 
-        assert response.get("type") == "error"
-        assert response.get("id") == 1
+    assert response.get("type") == "error"
+    assert response.get("id") == 1
 
-        payload = response.get("payload")
-        
-        assert payload.get("code") == "INTERNAL_ERROR"
-        assert payload.get("error") is True, "Incorrect error value"
-        assert isinstance(payload.get("description"), str), "description is not a string"
+    payload = response.get("payload")
+    
+    assert payload.get("code") == "INTERNAL_ERROR"
+    assert payload.get("error") is True, "Incorrect error value"
+    assert isinstance(payload.get("description"), str), "description is not a string"
 
 def test_process_message_missing_response_type():
     original_response_type = response_types["ping"]
@@ -132,17 +133,46 @@ def test_parse_message_invalid_payload():
 def test_parse_message_non_dictionary():
     assert parse_message('["ping"]') is None
     assert parse_message('null') is None
+    assert parse_message('123') is None
+    assert parse_message('"ping"') is None
 
 def test_parse_message_invalid_id():
-    assert parse_message({ "type": "ping", "id": 0, "payload": {} }) is None
-    assert parse_message({ "type": "ping", "id": -1, "payload": {} }) is None
-    assert parse_message({ "type": "ping", "id": "1", "payload": {} }) is None
+    assert parse_message('{ "type": "ping", "id": 0, "payload": {} }') is None
+    assert parse_message('{ "type": "ping", "id": -1, "payload": {} }') is None
+    assert parse_message('{ "type": "ping", "id": "1", "payload": {} }') is None
 
 def test_parse_message_invalid_type():
-    assert parse_message({ "id": 1, "payload": {} }) is None
-    assert parse_message({ "type": 123, "id": 1, "payload": {} }) is None
+    assert parse_message('{ "id": 1, "payload": {} }') is None
+    assert parse_message('{ "type": 123, "id": 1, "payload": {} }') is None
     
+def test_process_message_get_cpu():
+    response = process_message({
+        "type": "get_cpu",
+        "id": 2,
+        "payload": {}
+    })
 
+    assert response.get("type") == "cpu"
+    assert response.get("id") == 2
 
+    payload = response.get("payload")
 
-        
+    assert isinstance(payload.get("usage"), (int, float))
+    assert 0 <= payload.get("usage") <= 100
+
+def test_process_message_get_cpu_exception():
+    with patch("src.network.connection.get_cpu_usage", side_effect=RuntimeError("CPU unavailable")):
+        response = process_message({
+            "type": "get_cpu",
+            "id": 2,
+            "payload": {}
+        })
+
+        assert response.get("type") == "error"
+        assert response.get("id") == 2
+
+        payload = response.get("payload")
+
+        assert payload.get("code") == "INTERNAL_ERROR"
+        assert payload.get("error") is True
+        assert isinstance(payload.get("description"), str)

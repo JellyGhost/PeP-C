@@ -1,5 +1,6 @@
 import logging
 import json
+from ..telemetry import get_cpu_usage
 
 def create_response(message_type, request_id, payload=None):
     if payload is None:
@@ -20,12 +21,20 @@ def create_response(message_type, request_id, payload=None):
 def handle_ping(payload):
     return {}
 
+def handle_get_cpu(payload):
+    cpu_usage = get_cpu_usage()
+    return {
+        "usage": cpu_usage
+    }
+
 handlers = {
     "ping": handle_ping,
+    "get_cpu": handle_get_cpu
 }
 
 response_types = {
-    "ping": "pong"
+    "ping": "pong",
+    "get_cpu": "cpu"
 }
 
 
@@ -96,6 +105,6 @@ def parse_message(message):
         logging.error("Message 'id' field must be a positive integer.")
         return None
     if not isinstance(parsed.get("payload"), dict):
-        logging.error("Message must contain a 'payload' field.")
+        logging.error("Message 'payload' field must be a dictionary")
         return None
     return parsed

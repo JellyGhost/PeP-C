@@ -97,8 +97,11 @@ if __name__ == "__main__":
     socket_client.settimeout(None)
     logging.info("Connected to server at %s:%d", '192.168.1.201', 8765)
     try:
-        response = send_request(socket_client, "ping")
+        response = send_request(socket_client, '{"type": "ping", "id": 1, "payload": {}}')
         logging.info("Recieved response: %s", response)
+        
+        response = send_request(socket_client, '{"type": "get_cpu", "id": 2, "payload": {}}')
+        logging.info("CPU Usage: %s%%", response["payload"]["usage"])
     finally:
         socket_client.close()
     logging.info("Closed connection to server.")

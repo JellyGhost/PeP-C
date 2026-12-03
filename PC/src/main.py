@@ -1,8 +1,8 @@
-from app import initialize
+from .app import initialize
 import sys
 import logging
 import threading
-from network.server import handle_client, start_server
+from src.network.server import handle_client, start_server
 
 
 def main():

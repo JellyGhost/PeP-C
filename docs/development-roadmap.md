@@ -14,8 +14,8 @@
 
 ### 3. Initial Telemetry
 
-- [ ] Request CPU usage from Windows and return it as JSON
-- [ ] Display on the Pi
+- [x] Request CPU usage from Windows and return it as JSON
+- [x] Display on the Pi
 
 ### 4. Connection Reliability
 

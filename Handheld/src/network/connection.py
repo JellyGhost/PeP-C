@@ -5,7 +5,8 @@ request_id = 0
 receive_buffer = bytearray()
 
 expected_response_type = {
-    "ping": "pong"
+    "ping": "pong",
+    "get_cpu": "cpu"
 }
 
 def create_message(message_type, payload=None):

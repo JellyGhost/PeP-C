@@ -1,16 +1,28 @@
 import socket
 import logging
+import json
+from .connection import parse_message, process_message
 
 host_target = '0.0.0.0'
 host_port = 8765
 
 def process(line, client_socket, client_address):
-    decoded_line = line.decode("utf-8").strip()
+    decoded_line = line.decode("utf-8")
     logging.info("Processing line from %s: %s", client_address, decoded_line)
-    if decoded_line == "ping":
-        response = "pong\n"
-        client_socket.sendall(response.encode("utf-8"))
-        logging.info("Sent pong response to %s.", client_address)
+    message = parse_message(decoded_line)
+    logging.info("Parsed message: %s", message)
+
+    if message is None:
+        return
+
+    response = process_message(message)
+    logging.info("Generated response: %s", response)
+
+    response_json = json.dumps(response) + "\n"
+    response_bytes = response_json.encode("utf-8")
+    client_socket.sendall(response_bytes)
+
+    logging.info("Sent %s response to %s.", response["type"], client_address)
 
 def handle_client(client_socket, client_address, stop_event):
     try:
