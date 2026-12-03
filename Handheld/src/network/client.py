@@ -1,7 +1,6 @@
 import logging
 import socket
 import json
-from app import setup_logging
 from .connection import create_message, parse_message, expected_response_type
 
 # host_target = '192.168.1.201'  # Replace with the actual host address once we add configuration
@@ -40,12 +39,12 @@ def receive_message(socket_client, buffer):
                 raise ConnectionError("Connection closed by the server.")
             
             buffer.extend(data)
-        
-        end_index = buffer.find(b'\n')
-        line = buffer[:end_index]
 
         if len(line) > 64 * 1024:   # 64 KB, configurable later
             raise ValueError("Line exceeds maximum length.")
+        
+        end_index = buffer.find(b'\n')
+        line = buffer[:end_index]
         
         del buffer[:end_index + 1]
 
@@ -56,8 +55,8 @@ def receive_message(socket_client, buffer):
     return decoded_line
 
 def send_request(socket_client, message_type, payload=None, timeout=10):
-    if timeout <= 0:
-            raise ValueError("Timeout must be a positive number.")
+    if not isinstance(timeout, (int, float)) or isinstance(timeout, bool) or timeout <= 0:
+        raise ValueError("Timeout must be a positive number.")
     
     request_message = create_message(message_type, payload)
     request_id = request_message["id"]
@@ -88,20 +87,3 @@ def send_request(socket_client, message_type, payload=None, timeout=10):
         return parsed_message
     finally:
         socket_client.settimeout(socket_prev_timeout)
-
-
-
-if __name__ == "__main__":
-    setup_logging()  # Initialize logging before any operations
-    socket_client = connect_to_server('192.168.1.201', 8765)
-    socket_client.settimeout(None)
-    logging.info("Connected to server at %s:%d", '192.168.1.201', 8765)
-    try:
-        response = send_request(socket_client, '{"type": "ping", "id": 1, "payload": {}}')
-        logging.info("Recieved response: %s", response)
-        
-        response = send_request(socket_client, '{"type": "get_cpu", "id": 2, "payload": {}}')
-        logging.info("CPU Usage: %s%%", response["payload"]["usage"])
-    finally:
-        socket_client.close()
-    logging.info("Closed connection to server.")

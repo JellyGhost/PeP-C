@@ -25,8 +25,8 @@ def main():
                     socket_client = connect_to_server(host_target, host_port)
                     connection_status = "CONNECTED"
                     logging.info("Connection status: %s", connection_status)
-                except OSError:
-                    logging.exception("Unable to connect to PC")
+                except OSError as e:
+                    logging.warning("Unable to connect to PC: %s", e)
                     time.sleep(5)
                     continue
 
@@ -42,6 +42,7 @@ def main():
                 logging.warning("PC connection lost: %s", e)
                 socket_client.close()
                 socket_client = None
+                time.sleep(5)
                 continue
 
             time.sleep(2)
