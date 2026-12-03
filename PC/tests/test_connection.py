@@ -1,4 +1,4 @@
-from src.network.connection import process_message, handlers, response_types
+from src.network.connection import process_message, parse_message, handlers, response_types
 
 def test_process_message_ping():
     message = {
@@ -98,6 +98,51 @@ def test_process_message_handler_exception():
     assert payload.get("code") == "INTERNAL_ERROR"
     assert payload.get("error") is True, "Incorrect error value"
     assert isinstance(payload.get("description"), str), "description is not a string"
+
+def test_parse_message_valid():
+    message = '{ "type": "ping", "id": 1, "payload": {} }'
+
+    parsed = parse_message(message)
+
+    assert parsed is not None
+    assert parsed ["type"] == "ping"
+    assert parsed["id"] == 1
+    assert parsed["payload"] == {}
+
+def test_parse_message_invalid_json():
+    message = '{ "type": "ping", "id": 1, "payload": {} '
+
+    assert parse_message(message) is None
+
+def test_parse_message_blank_type():
+    message = '{ "type": "         ", "id": 1, "payload": {} }'
+
+    assert parse_message(message) is None
+
+def test_parse_message_boolean_id():
+    message = '{ "type": "ping", "id": true, "payload": {} }'
+
+    assert parse_message(message) is None
+
+def test_parse_message_invalid_payload():
+    message = '{ "type": "ping", "id": 1, "payload": [] }'
+
+    assert parse_message(message) is None
+
+def test_parse_message_non_dictionary():
+    assert parse_message('["ping"]') is None
+    assert parse_message('null') is None
+
+def test_parse_message_invalid_id():
+    assert parse_message({ "type": "ping", "id": 0, "payload": {} }) is None
+    assert parse_message({ "type": "ping", "id": -1, "payload": {} }) is None
+    assert parse_message({ "type": "ping", "id": "1", "payload": {} }) is None
+
+def test_parse_message_invalid_type():
+    assert parse_message({ "id": 1, "payload": {} }) is None
+    assert parse_message({ "type": 123, "id": 1, "payload": {} }) is None
+    
+
 
 
         

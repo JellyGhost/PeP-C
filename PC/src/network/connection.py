@@ -66,3 +66,36 @@ def process_message(message): # Only feed previously validated messages, otherwi
         }
         logging.exception("Message processor suffered an error.")
         return create_response("error", request_id, payload) 
+
+def parse_message(message):
+    if not isinstance(message, str):
+        logging.error("Message must be a string.")
+        return None
+    try:
+        parsed = json.loads(message)
+    except json.JSONDecodeError:
+        logging.exception("Failed to decode JSON message: %s", message)
+        return None
+    if not isinstance(parsed, dict):
+        logging.error("Parsed message must be a dictionary.")
+        return None
+    message_type = parsed.get("type")
+    if not isinstance(message_type, str):
+        logging.error("Message must contain a 'type' field.")
+        return None
+    if not message_type.strip():
+        logging.error("Message type cannot be empty")
+        return None
+    if not isinstance(parsed.get("id"), int):
+        logging.error("Message must contain an 'id' field.")
+        return None
+    if isinstance(parsed.get("id"), bool):
+        logging.error("Message 'id' field must be an integer, not a boolean.")
+        return None
+    if parsed.get("id") <= 0:
+        logging.error("Message 'id' field must be a positive integer.")
+        return None
+    if not isinstance(parsed.get("payload"), dict):
+        logging.error("Message must contain a 'payload' field.")
+        return None
+    return parsed
